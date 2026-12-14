@@ -1,4 +1,10 @@
-import { Check, ShieldCheck } from "lucide-react";
+import {
+  Check,
+  CreditCard,
+  Mail,
+  MonitorSmartphone,
+  ShieldCheck,
+} from "lucide-react";
 
 import { CHECKOUT_LINKS } from "@/config/sales";
 import { bonusAssets } from "@/data/bonus-assets";
@@ -56,18 +62,50 @@ const plans = [
   },
 ];
 
+const accessSteps = [
+  {
+    step: "Passo 1",
+    title: "Compra confirmada",
+    text: "Assim que o pagamento for aprovado (na hora no Pix ou Cartão), seu acesso é liberado.",
+    icon: CreditCard,
+    bg: "#D6EBF6",
+  },
+  {
+    step: "Passo 2",
+    title: "E-mail com o link",
+    text: "Você recebe no e-mail cadastrado as instruções e o link direto para entrar na biblioteca com o mesmo e-mail da compra.",
+    icon: Mail,
+    bg: "#DDF0DF",
+  },
+  {
+    step: "Passo 3",
+    title: "Pronto para a sessão",
+    text: "Acesse do computador, tablet ou celular para baixar os PDFs e imprimir, ou abrir os recursos e o jogo interativo direto na tela.",
+    icon: MonitorSmartphone,
+    bg: "#FCEBC0",
+  },
+];
+
 const faqs = [
   {
     q: "Isto é um curso ou um e-book teórico?",
-    a: "Não. A Caixa de Ferramentas é uma biblioteca profissional de recursos. Não é curso, e-book teórico nem formação profissional.",
+    a: "Não. É uma caixa de ferramentas práticas prontas para usar em sessão. Em vez de horas de teoria ou aulas gravadas, você recebe jogos, baralhos, atividades e recursos visuais organizados por objetivo e faixa etária, acompanhados de guias rápidos de aplicação.",
   },
   {
     q: "Para quem é?",
-    a: "Para psicólogos que atendem crianças de 4 a 12 anos com TOD, com ou sem comorbidades, independentemente do tempo de experiência. Estudantes e estagiários em prática supervisionada são público secundário.",
+    a: "Para psicólogas infantis e profissionais que atendem crianças de 4 a 12 anos com TOD (Transtorno Opositivo-Desafiador), tanto no consultório presencial quanto no atendimento online, e precisam de materiais práticos para lidar com frustração, raiva, oposição, impulsividade e vínculo.",
   },
   {
-    q: "Qual é a diferença entre os planos?",
-    a: "O Básico tem 15 recursos e 15 guias. O Completo tem 40 recursos e 40 guias, biblioteca interativa e seis bônus.",
+    q: "Qual é a diferença entre o Plano Básico e o Plano Completo?",
+    a: "O Plano Básico (R$ 17,90) é uma versão inicial com 15 recursos e 15 guias individuais para testar o formato. Já o Plano Completo (R$ 27,90) entrega a biblioteca inteira com todos os 40 recursos nas 5 frentes, 40 guias profissionais, versão para usar na tela sem impressora e 6 bônus exclusivos — incluindo o Plano B, Planejamento de Sessões, Mapa das Pequenas Conquistas, Devolutivas, Sessão para Casa e o jogo interativo digital Desafio Freio Rápido.",
+  },
+  {
+    q: "Preciso imprimir tudo para conseguir usar?",
+    a: "Não. Todos os materiais vêm prontos em PDF para imprimir quando quiser usar na mesa do consultório, mas você também conta com recursos pensados para abrir direto na tela do tablet, notebook ou celular - ideal para atendimentos online ou quando a criança recusa atividades no papel.",
+  },
+  {
+    q: "Por quanto tempo tenho acesso e como recebo?",
+    a: "O acesso é enviado para o seu e-mail imediatamente após a confirmação da compra. Você entra na biblioteca usando o mesmo e-mail informado no checkout e pode usar a plataforma com calma no seu dia a dia clínico.",
   },
 ];
 
@@ -222,11 +260,35 @@ export function SalesPage() {
 
       {/* Garantia */}
       <section className="bg-[#FFFDF8] px-5 py-16 md:px-10 md:py-20">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
-          <ShieldCheck className="size-10 text-[#B65E4B]" aria-hidden="true" />
-          <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
-            Garantia de sete dias
-          </h2>
+        <div className="mx-auto grid max-w-4xl items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
+          <div className="mx-auto flex size-48 flex-col items-center justify-center rounded-full border-[6px] border-[#D77B69] bg-[#20384B] text-center text-[#FFFDF8] shadow-sm md:size-56">
+            <ShieldCheck className="size-10 text-[#D77B69]" aria-hidden="true" />
+            <span className="mt-2 font-serif text-2xl font-semibold leading-none">Garantia</span>
+            <span className="mt-1 text-sm font-semibold uppercase tracking-widest">7 dias</span>
+          </div>
+          <div>
+            <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
+              GARANTIA DE 7 DIAS ZERO RISCO PRA VOCÊ
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#20384B]/80 md:text-lg">
+              Isso significa que, a qualquer momento dentro de 7 dias, se você achar que:
+            </p>
+            <ul className="mt-5 space-y-3">
+              {[
+                "o material não faz sentido para sua prática",
+                "os recursos não atendem sua necessidade",
+                "ou simplesmente não quiser continuar",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-base">
+                  <Check className="mt-1 size-4 shrink-0 text-[#D77B69]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-base leading-relaxed text-[#20384B]/80 md:text-lg">
+              Você pode solicitar o reembolso direto pela plataforma ou suporte. Sem complicação, sem burocracia. O risco fica todo do nosso lado.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -236,9 +298,30 @@ export function SalesPage() {
           <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
             Como funciona o acesso
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#20384B]/80">
-            As instruções de acesso são enviadas após a confirmação da compra.
-          </p>
+          <div className="mt-10 flex flex-col gap-4">
+            {accessSteps.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="flex flex-col gap-5 rounded-2xl border border-[#20384B]/10 bg-[#FFFDF8] p-6 sm:flex-row sm:items-center md:p-8"
+                >
+                  <div
+                    className="flex size-20 shrink-0 items-center justify-center rounded-2xl"
+                    style={{ backgroundColor: item.bg }}
+                  >
+                    <Icon className="size-9 text-[#20384B]" strokeWidth={1.25} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-[#B65E4B]">
+                      {item.step} · {item.title}
+                    </p>
+                    <p className="mt-2 text-base leading-relaxed text-[#20384B]/80">{item.text}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
