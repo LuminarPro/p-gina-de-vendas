@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import { CHECKOUT_LINKS } from "@/config/sales";
+import { UrgencyBar } from "@/components/sales/UrgencyBar";
 import { bonusAssets } from "@/data/bonus-assets";
 import { CheckoutButton } from "@/components/sales/CheckoutButton";
 import { Button } from "@/components/ui/button";
@@ -114,6 +115,7 @@ export function SalesPage() {
 
   return (
     <main className="min-h-screen bg-[#F7F4EC] font-sans text-[#20384B]">
+      <UrgencyBar />
       {/* Hero */}
       <section className="px-5 pb-16 pt-12 md:px-10 md:pb-24 md:pt-20">
         <div className="mx-auto max-w-3xl text-center">
