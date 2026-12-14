@@ -131,33 +131,23 @@ export function SalesPage() {
     <main className="min-h-screen bg-[#F7F4EC] font-sans text-[#20384B]">
       <UrgencyBar />
       {/* Hero */}
-      <section className="px-5 pb-16 pt-12 md:px-10 md:pb-24 md:pt-20">
-        <div className="mx-auto max-w-3xl text-center">
+      <section className="bg-[#F7F4EC] px-5 pb-16 pt-12 md:px-10 md:pb-24 md:pt-20">
+        <div className="mx-auto max-w-3xl text-center md:text-left">
           <p className="text-sm font-semibold uppercase tracking-widest text-[#B65E4B]">
             Biblioteca profissional para psicólogos
           </p>
-          <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight md:text-6xl">
-            <span className="text-[#D77B69]">40</span> recursos, <span className="text-[#D77B69]">40</span> guias e um <span className="text-[#D77B69]">jogo</span> digital para conduzir atendimentos com crianças com TOD.
+          <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-[#20384B] md:text-6xl">
+            <span className="text-[#D77B69]">40 recursos</span>, <span className="text-[#D77B69]">40 guias</span> e um <span className="text-[#D77B69]">jogo digital</span> para conduzir atendimentos com crianças com TOD com mais opções à mão.
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#20384B]/80 md:text-lg">
-            Organizados em 5 frentes de intervenção para crianças de 4 a 12 anos - prontos para imprimir ou usar direto na tela conforme o objetivo de cada sessão.
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#4A5D6E] md:text-lg">
+            Organizados em <span className="font-bold text-[#20384B]">5 frentes de intervenção</span>, com materiais para <span className="font-bold text-[#20384B]">imprimir ou usar na tela</span> e escolher conforme o objetivo de cada sessão.
           </p>
-          <div className="mx-auto mt-8 max-w-xs">
-            <Button
-              asChild
-              className="h-12 w-full rounded-full bg-[#D77B69] px-6 text-base font-semibold text-[#20384B] shadow-none hover:bg-[#C96A57]"
-            >
-              <a href="#planos">Ver os planos</a>
-            </Button>
-          </div>
-          <div className="mx-auto mt-12 max-w-2xl overflow-hidden rounded-3xl border border-[#20384B]/10 bg-[#FFFDF8] shadow-sm">
-            <img
-              src="/uploads/mxnw472y-0.jpg"
-              alt="Mockup da Caixa de Ferramentas Terapêuticas TOD com livro, cartas de emoção e tablet"
-              loading="eager"
-              className="h-auto w-full object-cover"
-            />
-          </div>
+          <img
+            src="/uploads/mxnw472y-0.jpg"
+            alt="Mockup da Caixa de Ferramentas Terapêuticas TOD com livro, cartas de emoção e tablet"
+            loading="eager"
+            className="mx-auto mt-10 block h-auto w-full max-w-3xl rounded-[16px] object-contain shadow-[0_12px_32px_-12px_rgba(32,56,75,0.28)] md:mt-12"
+          />
         </div>
       </section>
 
