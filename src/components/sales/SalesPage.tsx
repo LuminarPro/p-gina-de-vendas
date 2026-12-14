@@ -199,16 +199,17 @@ export function SalesPage() {
             {plans.map((plan) => (
               <div
                 key={plan.key}
-                className={`flex flex-col rounded-2xl border p-6 md:p-8 ${
+                className={`relative flex flex-col rounded-2xl border p-6 md:p-8 ${
                   plan.highlight
-                    ? "border-[#D77B69] bg-[#F7F4EC] shadow-sm"
+                    ? "border-[#D77B69] bg-[#F7F4EC] shadow-sm animate-plan-pulse"
                     : "border-[#20384B]/10 bg-[#FFFDF8]"
                 }`}
               >
                 {plan.eyebrow && (
-                  <p className="mb-5 self-center rounded-full bg-[#20384B] px-4 py-1.5 text-center text-xs font-bold uppercase tracking-widest text-[#FFFDF8]">
-                    {plan.eyebrow}
-                  </p>
+                  <div className="absolute left-1/2 top-0 z-10 w-max max-w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-[#20384B] px-5 py-2 text-center text-[11px] font-bold uppercase leading-snug tracking-widest text-[#FFFDF8] shadow-md md:text-xs">
+                    <span className="block">O mais escolhido</span>
+                    <span className="block">Acesso completo</span>
+                  </div>
                 )}
                 {plan.image && (
                   <img
