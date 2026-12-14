@@ -8,7 +8,7 @@ import {
 
 import { CHECKOUT_LINKS } from "@/config/sales";
 import { UrgencyBar } from "@/components/sales/UrgencyBar";
-import { bonusAssets } from "@/data/bonus-assets";
+import { BonusSection } from "@/components/sales/BonusSection";
 import { CheckoutButton } from "@/components/sales/CheckoutButton";
 import { Button } from "@/components/ui/button";
 import {
@@ -185,6 +185,9 @@ export function SalesPage() {
         </div>
       </section>
 
+      {/* Bônus */}
+      <BonusSection />
+
       {/* Planos */}
       <section id="planos" className="scroll-mt-6 bg-[#FFFDF8] px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-5xl">
@@ -247,39 +250,6 @@ export function SalesPage() {
                   )}
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Bônus */}
-      <section className="px-5 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
-            Bônus do Plano Completo
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {bonusAssets.map((bonus) => (
-              <article
-                key={bonus.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#20384B]/10 bg-[#FFFDF8]"
-              >
-                <div className="flex items-center justify-center bg-[#F7F4EC] p-4">
-                  <img
-                    src={bonus.src}
-                    alt={bonus.alt}
-                    loading="lazy"
-                    className="h-auto w-full max-w-[220px] object-contain"
-                  />
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-[#B65E4B]">
-                    {bonus.badge}
-                  </p>
-                  <h3 className="mt-2 font-serif text-xl font-semibold leading-snug">{bonus.title}</h3>
-                  <p className="mt-2 text-sm text-[#20384B]/80">{bonus.subtitle}</p>
-                </div>
-              </article>
             ))}
           </div>
         </div>
