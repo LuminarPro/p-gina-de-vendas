@@ -109,7 +109,7 @@ export function DemonstrativoSection() {
         </div>
 
         <h3 className="mt-20 text-center font-serif text-2xl font-semibold leading-tight md:text-3xl">
-          Veja algumas fichas por dentro
+          Conheça na prática como os recursos vêm organizados
         </h3>
 
         <div className="mt-8">
