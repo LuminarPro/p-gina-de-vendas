@@ -4,6 +4,7 @@ type CheckoutButtonProps = {
   href: string | null;
   label: string;
   tone?: "coral" | "navy";
+  className?: string;
 };
 
 const toneClasses = {
@@ -11,8 +12,13 @@ const toneClasses = {
   navy: "bg-[#20384B] text-[#FFFDF8] hover:bg-[#2B4A61]",
 };
 
-export function CheckoutButton({ href, label, tone = "coral" }: CheckoutButtonProps) {
-  const className = `h-12 w-full rounded-full px-6 text-base font-semibold shadow-none ${toneClasses[tone]}`;
+export function CheckoutButton({
+  href,
+  label,
+  tone = "coral",
+  className: extraClassName,
+}: CheckoutButtonProps) {
+  const className = `h-12 w-full rounded-full px-6 text-base font-semibold shadow-none ${toneClasses[tone]} ${extraClassName ?? ""}`;
 
   if (!href) {
     return (

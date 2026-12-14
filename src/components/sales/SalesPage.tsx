@@ -201,7 +201,7 @@ export function SalesPage() {
                 key={plan.key}
                 className={`relative flex flex-col rounded-2xl border p-6 md:p-8 ${
                   plan.highlight
-                    ? "border-[#D77B69] bg-[#F7F4EC] shadow-sm animate-plan-pulse"
+                    ? "border-[#D77B69] bg-[#F7F4EC] shadow-sm"
                     : "border-[#20384B]/10 bg-[#FFFDF8]"
                 }`}
               >
@@ -242,6 +242,7 @@ export function SalesPage() {
                     href={CHECKOUT_LINKS[plan.key]}
                     label={plan.label}
                     tone={plan.highlight ? "coral" : "navy"}
+                    className={plan.highlight ? "animate-plan-pulse" : undefined}
                   />
                   {!CHECKOUT_LINKS[plan.key] && (
                     <p className="text-center text-xs text-[#20384B]/60">
