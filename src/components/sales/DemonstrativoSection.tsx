@@ -39,15 +39,23 @@ const frentes = [
 const fichas = [
   {
     src: "/uploads/mxnx8khv-0.jpg",
-    alt: "Ficha de exemplo da biblioteca TOD (1 de 3)",
+    alt: "Ficha de exemplo da biblioteca TOD (1 de 5)",
   },
   {
     src: "/uploads/mxnx8khv-1.jpg",
-    alt: "Ficha de exemplo da biblioteca TOD (2 de 3)",
+    alt: "Ficha de exemplo da biblioteca TOD (2 de 5)",
   },
   {
     src: "/uploads/mxnx8khv-2.jpg",
-    alt: "Ficha de exemplo da biblioteca TOD (3 de 3)",
+    alt: "Ficha de exemplo da biblioteca TOD (3 de 5)",
+  },
+  {
+    src: "/uploads/mxnxaq4h-0.jpg",
+    alt: "Ficha de exemplo da biblioteca TOD: Formatos (4 de 5)",
+  },
+  {
+    src: "/uploads/mxnxaq4i-1.jpg",
+    alt: "Ficha de exemplo da biblioteca TOD: Plano Completo (5 de 5)",
   },
 ];
 
