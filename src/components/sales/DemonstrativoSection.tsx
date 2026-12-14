@@ -59,7 +59,7 @@ const fichas = [
   },
 ];
 
-const AUTOPLAY_MS = 4000;
+const AUTOPLAY_MS = 800;
 
 export function DemonstrativoSection() {
   const [api, setApi] = useState<CarouselApi>();
