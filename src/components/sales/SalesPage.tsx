@@ -137,12 +137,10 @@ export function SalesPage() {
             Biblioteca profissional para psicólogos
           </p>
           <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight md:text-6xl">
-            Caixa de Ferramentas Terapêuticas TOD
+            <span className="text-[#D77B69]">40</span> recursos, <span className="text-[#D77B69]">40</span> guias e um <span className="text-[#D77B69]">jogo</span> digital para conduzir atendimentos com crianças com TOD.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#20384B]/80 md:text-lg">
-            Uma biblioteca profissional de recursos para psicólogos que atendem crianças de 4 a 12
-            anos com TOD. Encontre, selecione e adapte materiais por idade, situação e objetivo, com
-            mais praticidade.
+            Organizados em 5 frentes de intervenção para crianças de 4 a 12 anos - prontos para imprimir ou usar direto na tela conforme o objetivo de cada sessão.
           </p>
           <div className="mx-auto mt-8 max-w-xs">
             <Button
