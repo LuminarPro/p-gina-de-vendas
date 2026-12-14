@@ -38,6 +38,7 @@ const plans = [
     items: ["15 recursos", "15 guias"],
     label: "Quero o Básico",
     highlight: false,
+    image: null as string | null,
   },
   {
     key: "completo" as const,
@@ -51,6 +52,7 @@ const plans = [
     ],
     label: "Quero o Completo",
     highlight: true,
+    image: "/uploads/mxnrmp9n-0.jpg" as string | null,
   },
 ];
 
@@ -149,6 +151,14 @@ export function SalesPage() {
                     : "border-[#20384B]/10 bg-[#FFFDF8]"
                 }`}
               >
+                {plan.image && (
+                  <img
+                    src={plan.image}
+                    alt="Caixa de Ferramentas Terapêuticas TOD com os kits do Plano Completo"
+                    loading="lazy"
+                    className="mx-auto mb-6 h-72 w-auto max-w-full rounded-xl object-contain md:h-80"
+                  />
+                )}
                 <h3 className="font-serif text-2xl font-semibold">{plan.name}</h3>
                 <p className="mt-4 text-4xl font-bold">{plan.price}</p>
                 <ul className="mt-6 space-y-3">
