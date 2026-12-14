@@ -1,6 +1,6 @@
 // Capas dos bônus do Completo já enviadas ao projeto.
 // Os caminhos apontam para os arquivos públicos em /uploads.
-// Descrições extraídas das imagens anexadas (Bônus 4 e Bônus 5).
+// Descrições extraídas das imagens anexadas (Bônus 1, 3, 4 e 5).
 
 export type BonusAsset = {
   id: number;
@@ -14,6 +14,26 @@ export type BonusAsset = {
 };
 
 export const bonusAssets: BonusAsset[] = [
+  {
+    id: 1,
+    src: '/uploads/mxnpz95b-0.jpg',
+    alt: 'Mockup de livro teal Kit Plano B, Bônus 1',
+    badge: 'BÔNUS 1',
+    title: 'Kit Plano B',
+    subtitle: '10 guias visuais de adaptação',
+    spineColor: '#2A9D8F',
+    pageBg: '#EAF6F2',
+  },
+  {
+    id: 3,
+    src: '/uploads/mxnpz95c-2.jpg',
+    alt: 'Mockup de livro bordô Mapa das Pequenas Conquistas, Bônus 3',
+    badge: 'BÔNUS 3',
+    title: 'Mapa das Pequenas Conquistas',
+    subtitle: '5 fichas de acompanhamento',
+    spineColor: '#8B2635',
+    pageBg: '#FBF1E6',
+  },
   {
     id: 4,
     src: '/uploads/mxnpwl07-0.jpg',
