@@ -348,17 +348,28 @@ export function SalesPage() {
       </section>
 
       {/* Fechamento */}
-      <section className="px-5 py-16 md:px-10 md:py-24">
+      <section className="bg-[#F7F4EC] px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
-            Amplie e organize seu repertório de recursos TOD
+            Não perca essa oportunidade de ampliar seu repertório!
           </h2>
-          <div className="mx-auto mt-8 max-w-xs">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#4A5D6E] md:text-lg">
+            Ao adquirir a Caixa de Ferramentas Terapêuticas TOD, você passa a contar com recursos prontos, guias práticos e apoio visual para crianças de 4 a 12 anos — menos tempo procurando atividades e mais foco no que importa: o atendimento.
+          </p>
+          <div className="mx-auto mt-8 max-w-sm">
             <Button
               asChild
-              className="h-12 w-full rounded-full bg-[#D77B69] px-6 text-base font-semibold text-[#20384B] shadow-none hover:bg-[#C96A57]"
+              className="h-12 w-full rounded-full bg-[#22855A] px-6 text-base font-semibold text-white shadow-none hover:bg-[#1B6E49]"
             >
-              <a href="#planos">Ver os planos</a>
+              <a
+                href="#planos"
+                onClick={(event) => {
+                  event.preventDefault();
+                  document.getElementById("planos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              >
+                QUERO GARANTIR MEU ACESSO
+              </a>
             </Button>
           </div>
           {pendingCheckout && (
@@ -369,8 +380,11 @@ export function SalesPage() {
         </div>
       </section>
 
-      <footer className="border-t border-[#20384B]/10 px-5 py-8 text-center text-sm text-[#20384B]/70">
-        Caixa de Ferramentas Terapêuticas TOD
+      <footer className="bg-[#20384B] px-5 py-8 text-center text-sm leading-relaxed text-[#FFFDF8]/80 md:px-10">
+        <p>© Todos os direitos reservados.</p>
+        <p className="mx-auto mt-3 max-w-3xl text-xs text-[#FFFDF8]/60">
+          Esta página não é afiliada, associada, autorizada, endossada nem de qualquer forma conectada ao Facebook ou à Meta Platforms, Inc. e suas subsidiárias. Facebook e Meta são marcas registradas de seus respectivos proprietários.
+        </p>
       </footer>
     </main>
   );
