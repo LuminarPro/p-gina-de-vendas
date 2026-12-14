@@ -40,24 +40,38 @@ const steps = [
 const plans = [
   {
     key: "basico" as const,
-    name: "Básico",
+    name: "PLANO BÁSICO",
     price: "R$ 17,90",
-    items: ["15 recursos", "15 guias"],
-    label: "Quero o Básico",
+    eyebrow: null as string | null,
+    intro: "Você recebe:" as string | null,
+    badge: null as string | null,
+    items: [
+      "15 recursos terapêuticos prontos em PDF",
+      "15 guias individuais de aplicação",
+      "Acesso imediato no e-mail após a compra",
+    ],
+    label: "QUERO O PLANO BÁSICO",
     highlight: false,
     image: null as string | null,
   },
   {
     key: "completo" as const,
-    name: "Completo",
+    name: "PLANO COMPLETO",
     price: "R$ 27,90",
+    eyebrow: "MAIS ESCOLHIDO · ACESSO COMPLETO" as string | null,
+    intro: null as string | null,
+    badge: "⚡ QUASE 3x MAIS RECURSOS + 6 BÔNUS" as string | null,
     items: [
-      "40 recursos",
-      "40 guias",
-      "Biblioteca interativa",
-      "Seis bônus",
+      "Todos os 40 recursos terapêuticos (5 frentes do TOD)",
+      "Todos os 40 guias profissionais de aplicação",
+      "Biblioteca digital com filtros (frente, idade e situação)",
+      "Jogo Interativo \"Desafio Freio Rápido\" (direto na tela)",
+      "Bônus 1 e 2: Kit Plano B + Planejamento de Sessões",
+      "Bônus 3 e 4: Mapa das Conquistas + Kit Devolutivas",
+      "Bônus 5: Kit Da Sessão para Casa (apoio familiar)",
+      "Pronto para imprimir ou usar no atendimento online",
     ],
-    label: "Quero o Completo",
+    label: "QUERO O PLANO COMPLETO",
     highlight: true,
     image: "/uploads/mxnrmp9n-0.jpg" as string | null,
   },
@@ -191,6 +205,11 @@ export function SalesPage() {
                     : "border-[#20384B]/10 bg-[#FFFDF8]"
                 }`}
               >
+                {plan.eyebrow && (
+                  <p className="mb-5 self-center rounded-full bg-[#20384B] px-4 py-1.5 text-center text-xs font-bold uppercase tracking-widest text-[#FFFDF8]">
+                    {plan.eyebrow}
+                  </p>
+                )}
                 {plan.image && (
                   <img
                     src={plan.image}
@@ -199,9 +218,17 @@ export function SalesPage() {
                     className="mx-auto mb-6 h-72 w-auto max-w-full rounded-xl object-contain md:h-80"
                   />
                 )}
+                {plan.badge && (
+                  <p className="-mt-2 mb-6 self-center rounded-full bg-[#D77B69] px-4 py-1.5 text-center text-xs font-bold uppercase tracking-wide text-[#20384B]">
+                    {plan.badge}
+                  </p>
+                )}
                 <h3 className="font-serif text-2xl font-semibold">{plan.name}</h3>
                 <p className="mt-4 text-4xl font-bold">{plan.price}</p>
-                <ul className="mt-6 space-y-3">
+                {plan.intro && (
+                  <p className="mt-6 text-sm font-semibold text-[#20384B]/80">{plan.intro}</p>
+                )}
+                <ul className={`${plan.intro ? "mt-3" : "mt-6"} space-y-3`}>
                   {plan.items.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm md:text-base">
                       <Check className="mt-0.5 size-4 shrink-0 text-[#B65E4B]" aria-hidden="true" />
