@@ -150,6 +150,14 @@ export function SalesPage() {
               <a href="#planos">Ver os planos</a>
             </Button>
           </div>
+          <div className="mx-auto mt-12 max-w-2xl overflow-hidden rounded-3xl border border-[#20384B]/10 bg-[#FFFDF8] shadow-sm">
+            <img
+              src="/uploads/mxnw472y-0.jpg"
+              alt="Mockup da Caixa de Ferramentas Terapêuticas TOD com livro, cartas de emoção e tablet"
+              loading="eager"
+              className="h-auto w-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
