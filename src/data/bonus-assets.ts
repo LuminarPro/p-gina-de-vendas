@@ -25,6 +25,16 @@ export const bonusAssets: BonusAsset[] = [
     pageBg: '#EAF6F2',
   },
   {
+    id: 2,
+    src: '/uploads/mxnvohxl-0.jpg',
+    alt: 'Mockup de livro laranja Kit Planejamento de Sessões TOD, Bônus 2',
+    badge: 'BÔNUS 2',
+    title: 'Kit Planejamento de Sessões TOD',
+    subtitle: '5 modelos flexíveis de planejamento',
+    spineColor: '#F08A3C',
+    pageBg: '#FCEBD9',
+  },
+  {
     id: 3,
     src: '/uploads/mxnpz95c-2.jpg',
     alt: 'Mockup de livro bordô Mapa das Pequenas Conquistas, Bônus 3',
