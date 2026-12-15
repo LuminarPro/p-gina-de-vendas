@@ -111,7 +111,7 @@ const plans = [
     ],
     label: "QUERO O PLANO COMPLETO",
     highlight: true,
-    image: "/uploads/mxnrmp9n-0.jpg" as string | null,
+    image: "/uploads/mxnzgdmh-0.jpg" as string | null,
   },
 ];
 
