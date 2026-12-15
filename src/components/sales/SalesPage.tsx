@@ -372,7 +372,7 @@ export function SalesPage() {
       </section>
 
       {/* Acesso */}
-      <section className="px-5 py-16 md:px-10 md:py-20">
+      <section className="px-5 pb-4 pt-16 md:px-10 md:pb-6 md:pt-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
             Como funciona o acesso

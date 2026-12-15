@@ -10,9 +10,12 @@ const benefits = [
 
 export function BenefitsCtaSection() {
   return (
-    <section className="bg-[#F7F4EC] px-5 py-16 md:px-10 md:py-20">
-      <div className="mx-auto max-w-3xl rounded-3xl border border-[#20384B]/10 bg-[#FFFDF8] px-6 py-10 text-center shadow-sm md:px-12 md:py-14">
-        <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#4A5D6E] md:text-lg">
+    <section className="bg-[#F7F4EC] px-5 pb-16 pt-4 md:px-10 md:pb-20 md:pt-6">
+      <div className="mx-auto max-w-3xl rounded-3xl border border-[#20384B]/10 bg-[#FFFDF8] px-6 pb-10 pt-6 text-center shadow-sm md:px-12 md:pb-14 md:pt-8">
+        <h2 className="font-serif text-2xl font-semibold leading-tight text-[#20384B] md:text-3xl">
+          Pronto para usar na sua rotina clínica
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#4A5D6E] md:text-lg">
           Aplique os recursos nas suas sessões com crianças de 4 a 12 anos com mais praticidade:
         </p>
 
