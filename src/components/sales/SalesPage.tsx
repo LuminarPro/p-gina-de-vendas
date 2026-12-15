@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import {
   Check,
   CreditCard,
@@ -44,6 +46,7 @@ const plans = [
     key: "basico" as const,
     name: "PLANO BÁSICO",
     price: "R$ 17,90",
+    topBadge: null as string | null,
     eyebrow: null as string | null,
     intro: "Você recebe:" as string | null,
     badge: null as string | null,
@@ -60,6 +63,7 @@ const plans = [
     key: "completo" as const,
     name: "PLANO COMPLETO",
     price: "R$ 27,90",
+    topBadge: "🔥 ÚLTIMA CHANCE — OFERTA TERMINA HOJE" as string | null,
     eyebrow: "MAIS ESCOLHIDO · ACESSO COMPLETO" as string | null,
     intro: null as string | null,
     badge: "⚡ QUASE 3x MAIS RECURSOS + 6 BÔNUS" as string | null,
@@ -199,13 +203,23 @@ export function SalesPage() {
           <h2 className="text-center font-serif text-3xl font-semibold leading-tight md:text-4xl">
             Escolha a opção ideal para você
           </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {plans.map((plan) => (
+          <div className="mx-auto mt-10 flex max-w-2xl flex-col gap-8">
+            {plans.map((plan, index) => (
+              <Fragment key={plan.key}>
+              {index === 1 && (
+                <div className="rounded-2xl bg-[#F5C542] px-5 py-5 text-center text-[#20384B] shadow-sm md:px-8">
+                  <p className="text-base font-semibold leading-snug md:text-lg">
+                    <span className="font-bold">92%</span> das pessoas aproveitam o plano abaixo
+                  </p>
+                  <span className="mt-3 inline-block rounded-full bg-[#22855A] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
+                    ⚡ MAIS VENDIDO
+                  </span>
+                </div>
+              )}
               <div
-                key={plan.key}
                 className={`relative flex flex-col rounded-2xl border p-6 md:p-8 ${
                   plan.highlight
-                    ? "border-[#D77B69] bg-[#F7F4EC] shadow-sm"
+                    ? "border-[#3B1E54] bg-[#3B1E54] text-white shadow-md"
                     : "border-[#20384B]/10 bg-[#FFFDF8]"
                 }`}
               >
@@ -214,6 +228,11 @@ export function SalesPage() {
                     <span className="block">O mais escolhido</span>
                     <span className="block">Acesso completo</span>
                   </div>
+                )}
+                {plan.topBadge && (
+                  <p className="-mt-2 mb-6 self-center rounded-full bg-[#22855A] px-4 py-1.5 text-center text-xs font-bold uppercase tracking-wide text-white">
+                    {plan.topBadge}
+                  </p>
                 )}
                 {plan.image && (
                   <img
@@ -228,7 +247,7 @@ export function SalesPage() {
                     {plan.badge}
                   </p>
                 )}
-                <h3 className="font-serif text-2xl font-semibold">{plan.name}</h3>
+                <h3 className={`font-serif text-2xl font-semibold ${plan.highlight ? "text-white" : ""}`}>{plan.name}</h3>
                 <p className="mt-4 text-4xl font-bold">{plan.price}</p>
                 {plan.intro && (
                   <p className="mt-6 text-sm font-semibold text-[#20384B]/80">{plan.intro}</p>
@@ -236,7 +255,10 @@ export function SalesPage() {
                 <ul className={`${plan.intro ? "mt-3" : "mt-6"} space-y-3`}>
                   {plan.items.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm md:text-base">
-                      <Check className="mt-0.5 size-4 shrink-0 text-[#B65E4B]" aria-hidden="true" />
+                      <Check
+                        className={`mt-0.5 size-4 shrink-0 ${plan.highlight ? "text-[#D77B69]" : "text-[#B65E4B]"}`}
+                        aria-hidden="true"
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -249,12 +271,13 @@ export function SalesPage() {
                     className={plan.highlight ? "animate-plan-pulse" : undefined}
                   />
                   {!CHECKOUT_LINKS[plan.key] && (
-                    <p className="text-center text-xs text-[#20384B]/60">
+                    <p className={`text-center text-xs ${plan.highlight ? "text-white/70" : "text-[#20384B]/60"}`}>
                       Destino de compra em revisão.
                     </p>
                   )}
                 </div>
               </div>
+              </Fragment>
             ))}
           </div>
         </div>
