@@ -147,7 +147,7 @@ export function DemonstrativoSection() {
                     <img
                       src={frente.image}
                       alt={frente.alt}
-                      loading="lazy"
+                      loading="eager"
                       className="size-full scale-125 object-cover mix-blend-multiply"
                     />
                   </div>
