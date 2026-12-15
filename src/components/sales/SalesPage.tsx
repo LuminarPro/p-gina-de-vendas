@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, Suspense, lazy, useState } from "react";
 
 import {
   Check,
@@ -16,10 +16,6 @@ import {
 
 import { CHECKOUT_LINKS } from "@/config/sales";
 import { UrgencyBar } from "@/components/sales/UrgencyBar";
-import { BonusSection } from "@/components/sales/BonusSection";
-import { DemonstrativoSection } from "@/components/sales/DemonstrativoSection";
-import { UpsellDialog } from "@/components/sales/UpsellDialog";
-import { BenefitsCtaSection } from "@/components/sales/BenefitsCtaSection";
 import { CheckoutButton } from "@/components/sales/CheckoutButton";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,6 +24,19 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
+const BonusSection = lazy(() =>
+  import("@/components/sales/BonusSection").then((mod) => ({ default: mod.BonusSection })),
+);
+const DemonstrativoSection = lazy(() =>
+  import("@/components/sales/DemonstrativoSection").then((mod) => ({ default: mod.DemonstrativoSection })),
+);
+const UpsellDialog = lazy(() =>
+  import("@/components/sales/UpsellDialog").then((mod) => ({ default: mod.UpsellDialog })),
+);
+const BenefitsCtaSection = lazy(() =>
+  import("@/components/sales/BenefitsCtaSection").then((mod) => ({ default: mod.BenefitsCtaSection })),
+);
 
 const steps = [
   {
@@ -165,6 +174,7 @@ const faqs = [
 
 export function SalesPage() {
   const [upsellOpen, setUpsellOpen] = useState(false);
+  const [upsellRequested, setUpsellRequested] = useState(false);
   const pendingCheckout = !CHECKOUT_LINKS.basico || !CHECKOUT_LINKS.completo;
 
   return (
@@ -185,14 +195,20 @@ export function SalesPage() {
           <img
             src="/uploads/mxnw472y-0.jpg"
             alt="Mockup da Caixa de Ferramentas Terapêuticas TOD com livro, cartas de emoção e tablet"
+            width="1200"
+            height="800"
             loading="eager"
+            fetchPriority="high"
+            decoding="sync"
             className="mx-auto mt-10 block h-auto w-full max-w-3xl rounded-[16px] object-contain shadow-[0_12px_32px_-12px_rgba(32,56,75,0.28)] md:mt-12"
           />
         </div>
       </section>
 
       {/* Demonstrativo */}
-      <DemonstrativoSection />
+      <Suspense fallback={null}>
+        <DemonstrativoSection />
+      </Suspense>
 
       {/* Dificuldade */}
       <section className="bg-[#FFFDF8] px-5 pb-6 pt-2 md:px-10 md:pb-8 md:pt-2">
@@ -257,7 +273,9 @@ export function SalesPage() {
       </section>
 
       {/* Bônus */}
-      <BonusSection />
+      <Suspense fallback={null}>
+        <BonusSection />
+      </Suspense>
 
       {/* Planos */}
       <section id="planos" className="scroll-mt-6 bg-[#FFFDF8] px-5 py-16 md:px-10 md:py-24">
@@ -295,7 +313,10 @@ export function SalesPage() {
                   <img
                     src={plan.image}
                     alt="Caixa de Ferramentas Terapêuticas TOD com os kits do Plano Completo"
+                    width="600"
+                    height="800"
                     loading="lazy"
+                    decoding="async"
                     className="mx-auto mb-6 h-72 w-auto max-w-full rounded-xl object-contain md:h-80"
                   />
                 )}
@@ -326,7 +347,14 @@ export function SalesPage() {
                     label={plan.label}
                     tone={plan.highlight ? "coral" : "navy"}
                     className={plan.highlight ? "animate-plan-pulse" : undefined}
-                    onClick={plan.key === "basico" ? () => setUpsellOpen(true) : undefined}
+                    onClick={
+                      plan.key === "basico"
+                        ? () => {
+                            setUpsellRequested(true);
+                            setUpsellOpen(true);
+                          }
+                        : undefined
+                    }
                   />
                   {!CHECKOUT_LINKS[plan.key] && (
                     <p className={`text-center text-xs ${plan.highlight ? "text-white/70" : "text-[#20384B]/60"}`}>
@@ -409,7 +437,9 @@ export function SalesPage() {
       </section>
 
       {/* Benefícios práticos + CTA */}
-      <BenefitsCtaSection />
+      <Suspense fallback={null}>
+        <BenefitsCtaSection />
+      </Suspense>
 
       {/* FAQ */}
       <section className="bg-[#FFFDF8] px-5 py-16 md:px-10 md:py-24">
@@ -465,7 +495,11 @@ export function SalesPage() {
         </div>
       </section>
 
-      <UpsellDialog open={upsellOpen} onOpenChange={setUpsellOpen} />
+      {upsellRequested && (
+        <Suspense fallback={null}>
+          <UpsellDialog open={upsellOpen} onOpenChange={setUpsellOpen} />
+        </Suspense>
+      )}
 
       <footer className="bg-[#20384B] px-5 py-8 text-center text-sm leading-relaxed text-[#FFFDF8]/80 md:px-10">
         <p>© Todos os direitos reservados.</p>

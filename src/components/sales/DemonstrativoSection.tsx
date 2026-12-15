@@ -147,7 +147,10 @@ export function DemonstrativoSection() {
                     <img
                       src={frente.image}
                       alt={frente.alt}
+                      width="72"
+                      height="72"
                       loading="lazy"
+                      decoding="async"
                       className="size-full scale-125 object-cover mix-blend-multiply"
                     />
                   </div>
@@ -186,13 +189,16 @@ export function DemonstrativoSection() {
             onBlur={() => setPaused(false)}
           >
             <CarouselContent>
-              {fichas.map((ficha, index) => (
+              {fichas.map((ficha) => (
                 <CarouselItem key={ficha.src} className="basis-[82%] sm:basis-1/2 lg:basis-1/3">
                   <figure className="overflow-hidden rounded-2xl border border-[#20384B]/10 bg-[#F7F4EC] p-3 shadow-sm">
                     <img
                       src={ficha.src}
                       alt={ficha.alt}
-                      loading={index === 0 ? "eager" : "lazy"}
+                      width="600"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
                       className="aspect-[3/4] h-auto w-full rounded-xl bg-white object-contain"
                     />
                   </figure>

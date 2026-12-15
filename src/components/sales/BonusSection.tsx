@@ -70,7 +70,10 @@ export function BonusSection() {
                     <img
                       src={asset.src}
                       alt={asset.alt}
+                      width="220"
+                      height="293"
                       loading="lazy"
+                      decoding="async"
                       className="h-auto w-full max-w-[220px] object-contain"
                     />
                   ) : (
