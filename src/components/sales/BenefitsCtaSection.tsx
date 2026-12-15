@@ -37,7 +37,7 @@ export function BenefitsCtaSection() {
               href="#planos"
               onClick={(event) => {
                 event.preventDefault();
-                document.getElementById("planos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                document.getElementById("plano-completo")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
             >
               QUERO COMEÇAR AGORA
