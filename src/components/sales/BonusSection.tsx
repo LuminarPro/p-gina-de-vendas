@@ -41,7 +41,7 @@ const bonuses = [
   {
     badge: "BÔNUS 6",
     title: "Jogo Digital Desafio Freio Rápido",
-    assetId: null as number | null,
+    assetId: 6 as number | null,
     description:
       "Jogo interativo para usar direto no computador ou tablet em sessão, treinando pausa, espera de turno e controle da impulsividade de forma lúdica - com modo sensorial suave para crianças mais sensíveis.",
   },

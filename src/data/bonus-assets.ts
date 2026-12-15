@@ -64,6 +64,16 @@ export const bonusAssets: BonusAsset[] = [
     spineColor: '#1F5C3A',
     pageBg: '#F7F3E3',
   },
+  {
+    id: 6,
+    src: '/uploads/mxny32gg-0.jpg',
+    alt: 'Mockup do Jogo Digital Desafio Freio Rápido, Bônus 6',
+    badge: 'BÔNUS 6',
+    title: 'Desafio Freio Rápido',
+    subtitle: 'Jogo Digital Interativo',
+    spineColor: '#1F3A56',
+    pageBg: '#F5E9D6',
+  },
 ];
 
 export const getBonusAsset = (id: number): BonusAsset | undefined =>
