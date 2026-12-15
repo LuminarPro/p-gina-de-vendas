@@ -86,7 +86,7 @@ export function DemonstrativoSection() {
   }, [api, paused]);
 
   return (
-    <section className="bg-[#FFFDF8] px-5 py-16 md:px-10 md:py-24">
+    <section className="bg-[#FFFDF8] px-5 pb-4 pt-16 md:px-10 md:pb-4 md:pt-24">
       <div className="mx-auto max-w-6xl">
         <h2 className="text-center font-serif text-3xl font-semibold leading-tight md:text-4xl">
           Como a biblioteca é organizada por dentro
