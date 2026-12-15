@@ -1,7 +1,9 @@
 import { Fragment } from "react";
 
 import {
+  AlertCircle,
   Check,
+  Clock,
   CreditCard,
   Mail,
   MonitorSmartphone,
@@ -161,20 +163,31 @@ export function SalesPage() {
       <DemonstrativoSection />
 
       {/* Dificuldade */}
-      <section className="bg-[#FFFDF8] px-5 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-3xl">
+      <section className="bg-[#FFFDF8] px-5 pb-12 pt-4 md:px-10 md:pb-16 md:pt-6">
+        <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-[#E6DFD3] border-l-4 border-l-[#D77B69] bg-[#FFFDF8] p-6 md:p-10">
           <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
             Procurar, selecionar e adaptar materiais toma tempo
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#20384B]/80 md:text-lg">
-            A profissional perde tempo procurando e criando materiais, sente falta de opções
-            específicas para TOD e precisa adaptar recursos quando uma atividade não se encaixa.
+            Em vez de perder horas montando sessões do zero, você resolve três travas comuns no atendimento com TOD:
           </p>
+          <ul className="mt-6 space-y-4">
+            {[
+              "Falta de tempo para garimpar atividades prontas entre um paciente e outro",
+              "Poucas opções visuais pensadas especificamente para crianças com TOD (4 a 12 anos)",
+              "Retrabalho para adaptar recursos quando a criança recusa ou muda de humor na hora",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3 text-base leading-relaxed text-[#20384B]">
+                <AlertCircle className="mt-1 size-5 shrink-0 text-[#D77B69]" strokeWidth={1.75} aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Como organiza */}
-      <section className="px-5 py-16 md:px-10 md:py-24">
+      <section className="px-5 pb-16 pt-6 md:px-10 md:pb-24 md:pt-8">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
             Como a biblioteca organiza a busca e o uso
