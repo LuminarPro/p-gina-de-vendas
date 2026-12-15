@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 
 import {
   Check,
@@ -18,6 +18,7 @@ import { CHECKOUT_LINKS } from "@/config/sales";
 import { UrgencyBar } from "@/components/sales/UrgencyBar";
 import { BonusSection } from "@/components/sales/BonusSection";
 import { DemonstrativoSection } from "@/components/sales/DemonstrativoSection";
+import { UpsellDialog } from "@/components/sales/UpsellDialog";
 import { BenefitsCtaSection } from "@/components/sales/BenefitsCtaSection";
 import { CheckoutButton } from "@/components/sales/CheckoutButton";
 import { Button } from "@/components/ui/button";
@@ -163,6 +164,7 @@ const faqs = [
 ];
 
 export function SalesPage() {
+  const [upsellOpen, setUpsellOpen] = useState(false);
   const pendingCheckout = !CHECKOUT_LINKS.basico || !CHECKOUT_LINKS.completo;
 
   return (
@@ -324,6 +326,7 @@ export function SalesPage() {
                     label={plan.label}
                     tone={plan.highlight ? "coral" : "navy"}
                     className={plan.highlight ? "animate-plan-pulse" : undefined}
+                    onClick={plan.key === "basico" ? () => setUpsellOpen(true) : undefined}
                   />
                   {!CHECKOUT_LINKS[plan.key] && (
                     <p className={`text-center text-xs ${plan.highlight ? "text-white/70" : "text-[#20384B]/60"}`}>
@@ -461,6 +464,8 @@ export function SalesPage() {
           )}
         </div>
       </section>
+
+      <UpsellDialog open={upsellOpen} onOpenChange={setUpsellOpen} />
 
       <footer className="bg-[#20384B] px-5 py-8 text-center text-sm leading-relaxed text-[#FFFDF8]/80 md:px-10">
         <p>© Todos os direitos reservados.</p>

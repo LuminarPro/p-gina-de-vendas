@@ -5,6 +5,7 @@ type CheckoutButtonProps = {
   label: string;
   tone?: "coral" | "navy";
   className?: string;
+  onClick?: () => void;
 };
 
 const toneClasses = {
@@ -17,6 +18,7 @@ export function CheckoutButton({
   label,
   tone = "coral",
   className: extraClassName,
+  onClick,
 }: CheckoutButtonProps) {
   const className = `h-12 w-full rounded-full px-6 text-base font-semibold shadow-none ${toneClasses[tone]} ${extraClassName ?? ""}`;
 
@@ -30,7 +32,17 @@ export function CheckoutButton({
 
   return (
     <Button asChild className={className}>
-      <a href={href} target="_blank" rel="noopener noreferrer">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={(event) => {
+          if (onClick) {
+            event.preventDefault();
+            onClick();
+          }
+        }}
+      >
         {label}
       </a>
     </Button>
