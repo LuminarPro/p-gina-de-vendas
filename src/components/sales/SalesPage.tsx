@@ -178,7 +178,7 @@ export function SalesPage() {
             <span className="text-[#D77B69]">40 recursos</span> + <span className="text-[#D77B69]">40 guias</span> + <span className="text-[#D77B69]">jogo digital</span> para manejar atendimentos <span className="text-[#D77B69] underline decoration-[#D77B69] decoration-4 underline-offset-8">TOD</span> sem improviso.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#4A5D6E] md:text-lg">
-            Organizados em <span className="font-bold text-[#20384B]">5 frentes de intervenção</span>, com materiais para <span className="font-bold text-[#20384B]">imprimir ou usar na tela</span> e escolher conforme o objetivo de cada sessão.
+            Para crianças <span className="font-bold text-[#20384B]">de 4 a 12 anos</span>, organizados em <span className="font-bold text-[#20384B]">5 frentes de intervenção</span>, com materiais para <span className="font-bold text-[#20384B]">imprimir ou usar na tela</span> e escolher conforme o objetivo de cada sessão.
           </p>
           <img
             src="/uploads/mxnw472y-0.jpg"
