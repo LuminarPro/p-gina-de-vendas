@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Handshake, Pause, type LucideIcon } from "lucide-react";
 
 import {
   Carousel,
@@ -7,31 +8,63 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 
-const frentes = [
+type Frente = {
+  number: string;
+  title: string;
+  support: string;
+  bg: string;
+  image: string | null;
+  alt: string;
+  icon: LucideIcon | null;
+  wide?: boolean;
+};
+
+const frentes: Frente[] = [
   {
     number: "01",
     title: "Tolerância à frustração",
-    text: "Recursos para lidar com erros, esperas, regras e mudanças de plano.",
+    support: "Erros e esperas",
+    bg: "#D6EBF6",
+    image: "/uploads/mxnypmzd-0.jpg",
+    alt: "Menino de moletom verde com a mão na testa, em sinal de cansaço",
+    icon: null,
   },
   {
     number: "02",
-    title: "Raiva e regulação emocional",
-    text: "Apoio visual para reconhecer sinais de irritação e retomar a calma.",
+    title: "Raiva e regulação",
+    support: "Sinais e calma",
+    bg: "#FADDDC",
+    image: "/uploads/mxnypmzd-1.jpg",
+    alt: "Menino de moletom vermelho com punhos cerrados, em sinal de raiva",
+    icon: null,
   },
   {
     number: "03",
     title: "Oposição e flexibilidade",
-    text: "Materiais para transições, combinados e redução de recusa em sessão.",
+    support: "Combinados e recusa",
+    bg: "#DDF0DF",
+    image: "/uploads/mxnypmzd-2.jpg",
+    alt: "Menino pensativo sentado diante de duas cartas",
+    icon: null,
   },
   {
     number: "04",
-    title: "Impulsividade e autorregulação",
-    text: "Atividades de pausa, freio motor, espera de turno e controle de ação.",
+    title: "Impulsividade",
+    support: "Pausa e turno",
+    bg: "#FCEBC0",
+    image: null,
+    alt: "",
+    icon: Pause,
   },
   {
     number: "05",
-    title: "Engajamento e vínculo terapêutico",
-    text: "Propostas lúdicas para iniciar a sessão e fortalecer a aliança com a criança.",
+    title: "Engajamento e vínculo",
+    support: "Início de sessão e aliança",
+    bg: "#E9DCF5",
+    image: null,
+    alt: "",
+    icon: Handshake,
+    wide: true,
   },
 ];
 
@@ -95,17 +128,48 @@ export function DemonstrativoSection() {
           Escolha a frente de intervenção conforme o momento da criança e acesse o recurso pronto com guia de aplicação.
         </p>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {frentes.map((frente) => (
-            <article
-              key={frente.number}
-              className="flex flex-col rounded-2xl border border-[#20384B]/10 bg-[#F7F4EC] p-5 transition-colors hover:border-[#D77B69]/60"
-            >
-              <span className="font-serif text-2xl text-[#B65E4B]">{frente.number}</span>
-              <h3 className="mt-3 text-base font-bold leading-snug text-[#20384B]">{frente.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#20384B]/80">{frente.text}</p>
-            </article>
-          ))}
+        <div className="mt-10 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
+          {frentes.map((frente) => {
+            const Icon = frente.icon;
+            const wide = frente.wide === true;
+            return (
+              <article
+                key={frente.number}
+                className={`flex rounded-2xl p-3 transition-transform hover:-translate-y-0.5 ${
+                  wide
+                    ? "col-span-2 flex-row items-center gap-4 text-left lg:col-span-1 lg:flex-col lg:text-center"
+                    : "flex-col items-center text-center"
+                }`}
+                style={{ backgroundColor: frente.bg }}
+              >
+                {frente.image ? (
+                  <div className="size-[72px] shrink-0 overflow-hidden rounded-xl">
+                    <img
+                      src={frente.image}
+                      alt={frente.alt}
+                      loading="lazy"
+                      className="size-full scale-125 object-cover mix-blend-multiply"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex size-[72px] shrink-0 items-center justify-center rounded-xl bg-white/60">
+                    {Icon && <Icon className="size-9 text-[#20384B]" strokeWidth={1.5} aria-hidden="true" />}
+                  </div>
+                )}
+                <div
+                  className={`flex min-w-0 flex-col ${
+                    wide ? "mt-0 items-start lg:mt-3 lg:items-center" : "mt-3 items-center"
+                  }`}
+                >
+                  <h3 className="text-sm font-bold leading-snug text-[#20384B]">{frente.title}</h3>
+                  <p className="mt-1 text-xs leading-snug text-[#20384B]/75">{frente.support}</p>
+                  <span className="mt-2 inline-flex rounded-full bg-white/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#20384B]">
+                    8 recursos
+                  </span>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         <h3 className="mt-20 text-center font-serif text-2xl font-semibold leading-tight md:text-3xl">
