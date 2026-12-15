@@ -63,8 +63,8 @@ const plans = [
     key: "completo" as const,
     name: "PLANO COMPLETO",
     price: "R$ 27,90",
-    topBadge: "🔥 ÚLTIMA CHANCE — OFERTA TERMINA HOJE" as string | null,
-    eyebrow: "MAIS ESCOLHIDO · ACESSO COMPLETO" as string | null,
+    topBadge: null as string | null,
+    eyebrow: null as string | null,
     intro: null as string | null,
     badge: "⚡ QUASE 3x MAIS RECURSOS + 6 BÔNUS" as string | null,
     items: [
@@ -223,12 +223,6 @@ export function SalesPage() {
                     : "border-[#20384B]/10 bg-[#FFFDF8]"
                 }`}
               >
-                {plan.eyebrow && (
-                  <div className="absolute left-1/2 top-0 z-10 w-max max-w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-[#20384B] px-5 py-2 text-center text-[11px] font-bold uppercase leading-snug tracking-widest text-[#FFFDF8] shadow-md md:text-xs">
-                    <span className="block">O mais escolhido</span>
-                    <span className="block">Acesso completo</span>
-                  </div>
-                )}
                 {plan.topBadge && (
                   <p className="-mt-2 mb-6 self-center rounded-full bg-[#22855A] px-4 py-1.5 text-center text-xs font-bold uppercase tracking-wide text-white">
                     {plan.topBadge}
