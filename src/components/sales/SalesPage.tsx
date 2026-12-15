@@ -155,8 +155,8 @@ const faqs = [
     a: "Não. É uma caixa de ferramentas práticas prontas para usar em sessão. Em vez de horas de teoria ou aulas gravadas, você recebe jogos, baralhos, atividades e recursos visuais organizados por objetivo e faixa etária, acompanhados de guias rápidos de aplicação.",
   },
   {
-    q: "Para quem é?",
-    a: "Para psicólogas infantis e profissionais que atendem crianças de 4 a 12 anos com TOD (Transtorno Opositivo-Desafiador), tanto no consultório presencial quanto no atendimento online, e precisam de materiais práticos para lidar com frustração, raiva, oposição, impulsividade e vínculo.",
+    q: "Serve para crianças de qual idade? E se o caso tiver TDAH junto ou eu atender pouco TOD?",
+    a: "Os recursos são focados em crianças de 4 a 12 anos. Como as 5 frentes trabalham frustração, raiva, oposição, impulsividade e vínculo (além do Modo Sensorial Suave no jogo), você reaproveita os materiais em casos comórbidos (como TDAH) e em outros atendimentos infantis de manejo comportamental.",
   },
   {
     q: "Qual é a diferença entre o Plano Básico e o Plano Completo?",
@@ -169,6 +169,10 @@ const faqs = [
   {
     q: "Por quanto tempo tenho acesso e como recebo?",
     a: "O acesso é enviado para o seu e-mail imediatamente após a confirmação da compra. Você entra na biblioteca usando o mesmo e-mail informado no checkout e pode usar a plataforma com calma no seu dia a dia clínico.",
+  },
+  {
+    q: "Qual é a abordagem dos materiais? Posso adaptar para a minha linha?",
+    a: "Os recursos são baseados em estratégias práticas de manejo comportamental e regulação emocional — com forte aderência à TCC e abordagens comportamentais, mas estruturados com guias flexíveis para você adaptar à sua condução clínica.",
   },
 ];
 
@@ -228,6 +232,9 @@ export function SalesPage() {
           <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
             Como a biblioteca organiza a busca e o uso
           </h2>
+          <p className="mt-4 text-base leading-relaxed text-[#4A5D6E] md:text-lg">
+            Em vez de mais uma pasta de PDFs esquecida no computador, você consulta por filtro e acha o que aplicar em segundos quando a sessão trava.
+          </p>
           <div className="mt-10 grid grid-cols-2 gap-4">
             {steps.map((step) => {
               const Icon = step.icon;
