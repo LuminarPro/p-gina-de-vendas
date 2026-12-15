@@ -10,6 +10,7 @@ import { CHECKOUT_LINKS } from "@/config/sales";
 import { UrgencyBar } from "@/components/sales/UrgencyBar";
 import { BonusSection } from "@/components/sales/BonusSection";
 import { DemonstrativoSection } from "@/components/sales/DemonstrativoSection";
+import { BenefitsCtaSection } from "@/components/sales/BenefitsCtaSection";
 import { CheckoutButton } from "@/components/sales/CheckoutButton";
 import { Button } from "@/components/ui/button";
 import {
@@ -325,6 +326,9 @@ export function SalesPage() {
           </div>
         </div>
       </section>
+
+      {/* Benefícios práticos + CTA */}
+      <BenefitsCtaSection />
 
       {/* FAQ */}
       <section className="bg-[#FFFDF8] px-5 py-16 md:px-10 md:py-24">
