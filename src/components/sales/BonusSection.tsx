@@ -52,7 +52,7 @@ export function BonusSection() {
     <section className="px-5 py-16 md:px-10 md:py-24">
       <div className="mx-auto max-w-5xl">
         <h2 className="text-center font-serif text-3xl font-semibold leading-tight md:text-4xl">
-          <span className="text-[#D77B69]">6 bônus exclusivos</span> liberados no <span className="text-[#D77B69]">Completo</span>
+          <span className="text-[#D77B69]">6 bônus exclusivos</span> liberados no Plano <span className="text-[#D77B69]">Completo</span>
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-[#20384B]/80 md:text-lg">
           Materiais complementares prontos para destravar sessões difíceis, agilizar seu planejamento e alinhar o trabalho com a família.
