@@ -197,7 +197,7 @@ export function SalesPage() {
       <section id="planos" className="scroll-mt-6 bg-[#FFFDF8] px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center font-serif text-3xl font-semibold leading-tight md:text-4xl">
-            Escolha seu plano
+            Escolha a opção ideal para você
           </h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {plans.map((plan) => (
