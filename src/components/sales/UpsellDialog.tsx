@@ -13,8 +13,8 @@ import {
 const PROMO_CHECKOUT_URL = "https://pay.wiapy.com/tNlJlEtvWQU";
 
 const highlights = [
-  "Todos os 40 recursos terapêuticos (5 frentes do TOD)",
-  "Todos os 40 guias profissionais de aplicação",
+  "Todas as 40 ferramentas clínicas (5 frentes do TOD)",
+  "Todos os 40 roteiros profissionais de aplicação",
   "6 bônus exclusivos, incluindo o jogo Desafio Freio Rápido",
   "Versão para usar direto na tela, sem impressora",
 ];

@@ -110,8 +110,8 @@ const plans = [
     intro: null as string | null,
     badge: "⚡ QUASE 3x MAIS RECURSOS + 6 BÔNUS" as string | null,
     items: [
-      "Todos os 40 recursos terapêuticos (5 frentes do TOD)",
-      "Todos os 40 guias profissionais de aplicação",
+      "Todas as 40 ferramentas clínicas (5 frentes do TOD)",
+      "Todos os 40 roteiros profissionais de aplicação",
       "Biblioteca digital com filtros (frente, idade e situação)",
       "Jogo Interativo \"Desafio Freio Rápido\" (direto na tela)",
       "Bônus 1 e 2: Kit Plano B + Planejamento de Sessões",
@@ -160,7 +160,7 @@ const faqs = [
   },
   {
     q: "Qual é a diferença entre o Plano Básico e o Plano Completo?",
-    a: "O Plano Básico (R$ 17,90) é uma versão inicial com 15 recursos e 15 guias individuais para testar o formato. Já o Plano Completo (R$ 27,90) entrega a biblioteca inteira com todos os 40 recursos nas 5 frentes, 40 guias profissionais, versão para usar na tela sem impressora e 6 bônus exclusivos — incluindo o Plano B, Planejamento de Sessões, Mapa das Pequenas Conquistas, Devolutivas, Sessão para Casa e o jogo interativo digital Desafio Freio Rápido.",
+    a: "O Plano Básico (R$ 17,90) é uma versão inicial com 15 recursos e 15 guias individuais para testar o formato. Já o Plano Completo (R$ 27,90) entrega a biblioteca inteira com todas as 40 ferramentas clínicas nas 5 frentes, 40 roteiros profissionais de aplicação, versão para usar na tela sem impressora e 6 bônus exclusivos — incluindo o Plano B, Planejamento de Sessões, Mapa das Pequenas Conquistas, Devolutivas, Sessão para Casa e o jogo interativo digital Desafio Freio Rápido.",
   },
   {
     q: "Preciso imprimir tudo para conseguir usar?",
@@ -191,7 +191,7 @@ export function SalesPage() {
             Biblioteca profissional para psicólogos
           </p>
           <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-[#20384B] md:text-6xl">
-            <span className="text-[#D77B69]">40 recursos</span> + <span className="text-[#D77B69]">40 guias</span> + <span className="text-[#D77B69]">jogo digital</span> para manejar atendimentos <span className="text-[#D77B69] underline decoration-[#D77B69] decoration-4 underline-offset-8">TOD</span> sem improviso.
+            <span className="text-[#D77B69]">40 ferramentas clínicas</span> + <span className="text-[#D77B69]">40 roteiros de aplicação</span> + <span className="text-[#D77B69]">jogo digital</span> para manejar atendimentos <span className="text-[#D77B69] underline decoration-[#D77B69] decoration-4 underline-offset-8">TOD</span> sem improviso.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#4A5D6E] md:text-lg">
             Para crianças <span className="font-bold text-[#20384B]">de 4 a 12 anos</span>, organizados em <span className="font-bold text-[#20384B]">5 frentes de intervenção</span>, com materiais para <span className="font-bold text-[#20384B]">imprimir ou usar na tela</span> e escolher conforme o objetivo de cada sessão.
