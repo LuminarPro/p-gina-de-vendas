@@ -6,7 +6,12 @@ import {
   CreditCard,
   Mail,
   MonitorSmartphone,
+  Play,
+  Search,
   ShieldCheck,
+  SlidersHorizontal,
+  FolderCheck,
+  SlidersVertical,
 } from "lucide-react";
 
 import { CHECKOUT_LINKS } from "@/config/sales";
@@ -25,21 +30,47 @@ import {
 
 const steps = [
   {
-    title: "Selecionar",
-    text: "Escolha recursos pela frente terapêutica e pelo objetivo da sessão.",
+    title: "Filtrar",
+    text: "Busque por idade (4–12 anos), frente ou situação da sessão.",
+    icon: Search,
+    pill: "bg-[#D6E8F7]",
+    num: "text-[#4A7BA6]",
+    number: "01",
   },
   {
-    title: "Encontrar",
-    text: "Localize materiais por idade, situação e objetivo.",
+    title: "Selecionar",
+    text: "Escolha o recurso pronto e consulte o guia de aplicação.",
+    icon: FolderCheck,
+    pill: "bg-[#F8D5D8]",
+    num: "text-[#B5555E]",
+    number: "02",
   },
   {
     title: "Adaptar",
-    text: "Ajuste um recurso quando uma atividade não se encaixa no caso.",
+    text: "Ajuste rapidamente ao ritmo e ao momento da criança.",
+    icon: SlidersVertical,
+    pill: "bg-[#D5EBD8]",
+    num: "text-[#5E9A63]",
+    number: "03",
   },
   {
-    title: "Utilizar",
-    text: "Prepare sessões com mais praticidade e tenha alternativas disponíveis.",
+    title: "Aplicar",
+    text: "Imprima o PDF ou use direto na tela em sessão.",
+    icon: Play,
+    pill: "bg-[#FBE7B0]",
+    num: "text-[#B8912F]",
+    number: "04",
   },
+];
+
+const filterTerms = [
+  "Palavra-chave",
+  "Frente terapêutica",
+  "Faixa etária (4–12 anos)",
+  "Situação clínica",
+  "Momento da sessão",
+  "Tipo de recurso",
+  "Uso na tela sem impressora",
 ];
 
 const plans = [
@@ -179,17 +210,46 @@ export function SalesPage() {
           <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
             Como a biblioteca organiza a busca e o uso
           </h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <div
-                key={step.title}
-                className="rounded-2xl border border-[#20384B]/10 bg-[#FFFDF8] p-6"
-              >
-                <span className="font-serif text-2xl text-[#B65E4B]">0{index + 1}</span>
-                <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#20384B]/80">{step.text}</p>
+          <div className="mt-10 grid grid-cols-2 gap-4">
+            {steps.map((step) => {
+              const Icon = step.icon;
+              return (
+                <div
+                  key={step.title}
+                  className="rounded-2xl border border-[#E6DFD3] bg-[#FDFBF5] p-5 shadow-sm"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 ${step.pill}`}>
+                      <Icon className="size-4 text-[#1F3449]" strokeWidth={1.75} aria-hidden="true" />
+                      <span className={`text-xs font-bold ${step.num}`}>{step.number}</span>
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-base font-bold text-[#1F3449]">{step.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#4A5D6E]">{step.text}</p>
+                </div>
+              );
+            })}
+            <div className="col-span-2 rounded-2xl border border-[#E6DFD3] bg-[#FFFDF8] p-4">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9DCF5] px-3 py-1.5">
+                  <SlidersHorizontal className="size-4 text-[#1F3449]" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="text-sm font-bold text-[#20384B]">Filtros combináveis em segundos</span>
+                </span>
               </div>
-            ))}
+              <p className="mt-2 text-xs leading-relaxed text-[#4A5D6E]">
+                Encontre exatamente o que precisa por palavra-chave, frente terapêutica, faixa etária (4–12 anos), situação clínica, momento da sessão, tipo de recurso ou uso na tela sem impressora.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {filterTerms.map((term) => (
+                  <span
+                    key={term}
+                    className="rounded-full bg-[#F7F4EC] px-2.5 py-1 text-[11px] font-medium text-[#4A5D6E]"
+                  >
+                    {term}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
