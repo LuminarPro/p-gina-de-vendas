@@ -175,7 +175,7 @@ export function SalesPage() {
             Biblioteca profissional para psicólogos
           </p>
           <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-[#20384B] md:text-6xl">
-            <span className="text-[#D77B69]">40 recursos</span>, <span className="text-[#D77B69]">40 guias</span> e um <span className="text-[#D77B69]">jogo digital</span> para conduzir atendimentos com crianças com <span className="text-[#D77B69] underline decoration-[#D77B69] decoration-4 underline-offset-8">TOD</span> com mais opções à mão.
+            <span className="text-[#D77B69]">40 recursos</span> + <span className="text-[#D77B69]">40 guias</span> + <span className="text-[#D77B69]">jogo digital</span> para manejar atendimentos <span className="text-[#D77B69] underline decoration-[#D77B69] decoration-4 underline-offset-8">TOD</span> sem improviso.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#4A5D6E] md:text-lg">
             Organizados em <span className="font-bold text-[#20384B]">5 frentes de intervenção</span>, com materiais para <span className="font-bold text-[#20384B]">imprimir ou usar na tela</span> e escolher conforme o objetivo de cada sessão.
