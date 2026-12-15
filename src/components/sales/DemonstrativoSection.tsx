@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Handshake, Pause, type LucideIcon } from "lucide-react";
+import { type LucideIcon } from "lucide-react";
 
 import {
   Carousel,
@@ -52,18 +52,18 @@ const frentes: Frente[] = [
     title: "Impulsividade",
     support: "Pausa e turno",
     bg: "#FCEBC0",
-    image: null,
-    alt: "",
-    icon: Pause,
+    image: "/uploads/mxnyro55-0.jpg",
+    alt: "Menino de cabelo cacheado e óculos com controles de play, pausa e stop, em sinal de pausa e turno",
+    icon: null,
   },
   {
     number: "05",
     title: "Engajamento e vínculo",
     support: "Início de sessão e aliança",
     bg: "#E9DCF5",
-    image: null,
-    alt: "",
-    icon: Handshake,
+    image: "/uploads/mxnyro55-1.jpg",
+    alt: "Duas meninas desenhando juntas em uma mesa, em sinal de engajamento e vínculo",
+    icon: null,
     wide: true,
   },
 ];
