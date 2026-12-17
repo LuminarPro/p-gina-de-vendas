@@ -66,8 +66,8 @@ export const bonusAssets: BonusAsset[] = [
   },
   {
     id: 6,
-    src: '/uploads/mxny32gg-0.jpg',
-    alt: 'Mockup do Jogo Digital Desafio Freio Rápido, Bônus 6',
+    src: '/uploads/mxrwa0vd-0.jpg',
+    alt: 'Mockup do Jogo Digital Desafio Freio Rápido em tablet, Bônus 6',
     badge: 'BÔNUS 6',
     title: 'Desafio Freio Rápido',
     subtitle: 'Jogo Digital Interativo',
