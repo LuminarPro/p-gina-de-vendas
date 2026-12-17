@@ -116,6 +116,15 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          src="https://cashflow.mentoriaprocesso.com/t/p.js?w=27d7eb54-abee-4ed9-87bd-9a4733ffa072&o=a6739c20-7821-40af-a184-b520eb15b8d4"
+          data-offer="a6739c20-7821-40af-a184-b520eb15b8d4"
+          data-nowprocket=""
+          data-no-minify="1"
+          data-no-optimize="1"
+          data-cfasync="false"
+          async
+        ></script>
       </head>
       <body>
         {children}
