@@ -37,7 +37,11 @@ export function UpsellDialog({ open, onOpenChange }: UpsellDialogProps) {
             Espere! Leve o Plano Completo com desconto
           </DialogTitle>
           <DialogDescription className="text-base leading-relaxed text-[#4A5D6E]">
-            Por apenas R$ 5,00 a mais que o Plano Básico, você desbloqueia tudo:
+            Por apenas{" "}
+            <span className="mx-0.5 inline-block rounded-md bg-[#22855A] px-2 py-0.5 font-bold text-white shadow-sm">
+              R$ 5,00
+            </span>{" "}
+            a mais que o Plano Básico, você desbloqueia tudo:
           </DialogDescription>
         </DialogHeader>
 
