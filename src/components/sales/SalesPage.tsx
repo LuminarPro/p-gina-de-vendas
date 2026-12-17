@@ -16,6 +16,7 @@ import {
 
 import { CHECKOUT_LINKS } from "@/config/sales";
 import { UrgencyBar } from "@/components/sales/UrgencyBar";
+import { UpsellDialog } from "@/components/sales/UpsellDialog";
 import { CheckoutButton } from "@/components/sales/CheckoutButton";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,9 +31,6 @@ const BonusSection = lazy(() =>
 );
 const DemonstrativoSection = lazy(() =>
   import("@/components/sales/DemonstrativoSection").then((mod) => ({ default: mod.DemonstrativoSection })),
-);
-const UpsellDialog = lazy(() =>
-  import("@/components/sales/UpsellDialog").then((mod) => ({ default: mod.UpsellDialog })),
 );
 const BenefitsCtaSection = lazy(() =>
   import("@/components/sales/BenefitsCtaSection").then((mod) => ({ default: mod.BenefitsCtaSection })),
@@ -178,7 +176,6 @@ const faqs = [
 
 export function SalesPage() {
   const [upsellOpen, setUpsellOpen] = useState(false);
-  const [upsellRequested, setUpsellRequested] = useState(false);
   const pendingCheckout = !CHECKOUT_LINKS.basico || !CHECKOUT_LINKS.completo;
 
   return (
@@ -357,7 +354,6 @@ export function SalesPage() {
                     onClick={
                       plan.key === "basico"
                         ? () => {
-                            setUpsellRequested(true);
                             setUpsellOpen(true);
                           }
                         : undefined
@@ -502,11 +498,7 @@ export function SalesPage() {
         </div>
       </section>
 
-      {upsellRequested && (
-        <Suspense fallback={null}>
-          <UpsellDialog open={upsellOpen} onOpenChange={setUpsellOpen} />
-        </Suspense>
-      )}
+      <UpsellDialog open={upsellOpen} onOpenChange={setUpsellOpen} />
 
       <footer className="bg-[#20384B] px-5 py-8 text-center text-sm leading-relaxed text-[#FFFDF8]/80 md:px-10">
         <p>© Todos os direitos reservados.</p>
